@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #07080d;
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbars ──────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 5px; height: 5px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: #1e293b; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes bounceDot {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  80%  { transform: scale(1.7); opacity: 0; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0); }
+  50%       { box-shadow: 0 0 0 6px rgba(99,102,241,0.15); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+.animate-fade-up    { animation: fadeUp      0.45s cubic-bezier(0.16,1,0.3,1) both; }
+.animate-fade-in    { animation: fadeIn      0.35s ease both; }
+.animate-slide-left { animation: slideInLeft 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+.animate-slide-right{ animation: slideInRight 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+.animate-scale-in   { animation: scaleIn     0.35s cubic-bezier(0.16,1,0.3,1) both; }
+.animate-in         { animation: fadeUp      0.45s cubic-bezier(0.16,1,0.3,1) both; }
+.animate-float      { animation: float 3s ease-in-out infinite; }
+
+.animate-bounce-dot { animation: bounceDot 1s ease-in-out infinite; }
+.animate-bounce     { animation: bounceDot 1s ease-in-out infinite; }
+.animate-ping       { animation: pulse-ring 1.4s cubic-bezier(0,0,0.2,1) infinite; }
+.animate-pulse      { animation: glow-pulse 2.5s ease-in-out infinite; }
+.animate-spin       { animation: spin 1s linear infinite; }
+
+/* stagger delays */
+.delay-75  { animation-delay: 75ms;  }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ─── Shimmer skeleton ─────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #1e293b 25%,
+    #273548 50%,
+    #1e293b 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ─── Query input glow ─────────────────────────────────────── */
+.query-input:focus {
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.2),
+              0 0 20px rgba(99,102,241,0.08);
+}
+
+/* ─── Glass card ───────────────────────────────────────────── */
+.glass-card {
+  background: rgba(15,18,30,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ─── Sidebar ──────────────────────────────────────────────── */
+.sidebar-panel {
+  background: rgba(11,14,24,0.9);
+  border-right: 1px solid rgba(255,255,255,0.04);
+}
+
+/* ─── Section card ─────────────────────────────────────────── */
+.section-card {
+  background: rgba(13,16,27,0.95);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+}
+
+/* ─── Top query bar ────────────────────────────────────────── */
+.query-bar {
+  background: rgba(10,13,22,0.98);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* ─── Filter tag ───────────────────────────────────────────── */
+.filter-tag {
+  background: rgba(99,102,241,0.12);
+  border: 1px solid rgba(99,102,241,0.25);
+  color: #a5b4fc;
+  border-radius: 99px;
+  font-size: 11px;
+  padding: 2px 10px;
+  transition: all 0.15s;
+}
+.filter-tag:hover {
+  background: rgba(99,102,241,0.22);
+}
+.filter-tag.active {
+  background: rgba(99,102,241,0.28);
+  border-color: rgba(99,102,241,0.5);
+  color: #c7d2fe;
+}
+
+/* ─── Recharts overrides ───────────────────────────────────── */
+.recharts-text,
+.recharts-cartesian-axis-tick-value {
+  fill: #475569 !important;
+  font-size: 11px !important;
+}
+.recharts-legend-item-text {
+  color: #94a3b8 !important;
+  font-size: 12px !important;
+}
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+.recharts-default-legend { padding-top: 8px !important; }
+
+/* ─── Table zebra ──────────────────────────────────────────── */
+.data-table tr:nth-child(even) td {
+  background: rgba(255,255,255,0.015);
+}
+
+/* ─── Code block ───────────────────────────────────────────── */
+.code-block {
+  background: #050709;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+/* ─── Insight sentence bullet ──────────────────────────────── */
+.insight-bullet::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+/* ─── details/summary reset ────────────────────────────────── */
+details > summary               { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+
+/* ─── Metric pill hover ────────────────────────────────────── */
+.metric-pill {
+  transition: all 0.2s;
+}
+.metric-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+/* ─── Chart tab active indicator ───────────────────────────── */
+.chart-tab-active {
+  position: relative;
+}
+.chart-tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: #6366f1;
+  border-radius: 99px;
+}
+
+/* ─── Gradient text ────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Neon glow border ─────────────────────────────────────── */
+.neon-border {
+  box-shadow: 0 0 0 1px rgba(99,102,241,0.3),
+              0 0 20px rgba(99,102,241,0.1);
+}
+
+/* ─── overflow helpers ─────────────────────────────────────── */
+.overflow-auto {
+  scrollbar-width: thin;
+  scrollbar-color: #1e293b transparent;
+}
+
+/* ─── Validation error card ────────────────────────────────── */
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+@keyframes validationSlide {
+  from { opacity: 0; transform: translateY(12px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes errorPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(239,68,68,0.0); }
+  50%  { box-shadow: 0 0 0 6px rgba(239,68,68,0.12); }
+  100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.0); }
+}
+@keyframes validPass {
+  from { opacity: 0; transform: scaleX(0); }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+
+.animate-shake     { animation: shakeX 0.5s cubic-bezier(0.36,0.07,0.19,0.97) both; }
+.animate-val-slide { animation: validationSlide 0.45s cubic-bezier(0.16,1,0.3,1) both; }
+.animate-error-pulse { animation: errorPulse 2s ease-in-out 3; }
+.animate-valid-pass { animation: validPass 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+
+/* validation error card — red glow on section-card */
+.validation-error-card {
+  box-shadow: 0 0 0 1px rgba(239,68,68,0.15),
+              0 4px 32px rgba(239,68,68,0.06);
+}
+
+/* query input — red focus state for invalid queries */
+.query-input.error:focus {
+  box-shadow: 0 0 0 3px rgba(239,68,68,0.2),
+              0 0 20px rgba(239,68,68,0.06);
+}
+
+/* ── Field grid hover ──────────────────────────────────────── */
+.field-grid-row {
+  transition: all 0.15s;
+}
+.field-grid-row:hover {
+  border-color: rgba(255,255,255,0.09);
+  transform: translateX(2px);
+}
+
+/* ── Validation pass strip animation ─────────────────────────── */
+.validation-pass-strip {
+  animation: validPass 0.5s cubic-bezier(0.16,1,0.3,1) 0.1s both;
+  transform-origin: left;
+}
+
+/* ── no-scrollbar helper ──────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
